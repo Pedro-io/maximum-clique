@@ -1,0 +1,22 @@
+# Material do enunciado (nao versionar por enquanto)
+docs/
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs de execucao
+results/run.log
+
+# Segredos e configuracoes locais
+.env
+.env.*
+.claude/settings.local.json
