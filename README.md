@@ -46,6 +46,8 @@ results/                     CSVs brutos, environment.json e figures/ (PDF e PNG
 
 ## Como executar
 
+Linux/macOS:
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -63,6 +65,16 @@ python3 -m venv .venv
 # notebook (usa os CSVs de results/; RUN_EXPERIMENTS = True para refazer tudo)
 .venv/bin/python -m ipykernel install --user --name maxclique
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/experimentos.ipynb
+```
+
+Windows (PowerShell): os mesmos comandos, trocando `python3` por `py` e `.venv/bin/` por `.venv\Scripts\`:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\pip install -e .
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m maxclique.experiments --workers 10
 ```
 
 Uso direto:
@@ -126,7 +138,12 @@ casos fáceis e difíceis, todos com ω provado na literatura.
 | E8 | `moon_moser` | grafos de Moon-Moser | pior caso da enumeração ($3^{n/3}$ cliques maximais) |
 
 Todas as instâncias aleatórias usam sementes fixas, de modo que os experimentos são reprodutíveis.
-O tempo é medido com `time.perf_counter`, com coleta de lixo desativada durante a execução e um processo por execução.
+O tempo é medido com `time.perf_counter`, com coleta de lixo desativada (e uma coleta forçada antes) durante cada
+execução. As execuções são distribuídas entre `--workers` processos de um `ProcessPoolExecutor`; cada execução é
+sequencial (um núcleo), mas um mesmo processo executa várias delas em sequência. Os resultados em `results/` foram
+obtidos em Linux, CPython 3.12, com 10 processos (ver `results/environment.json`); como os limites de tempo (30 s
+e 60 s) dependem do hardware e da carga, os valores de "maior $n$ resolvido" e de instâncias concluídas podem
+variar em outra máquina.
 
 ## Referências
 
