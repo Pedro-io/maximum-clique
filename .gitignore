@@ -10,6 +10,9 @@ build/
 dist/
 .pytest_cache/
 
+# Visual Studio
+.vs/
+
 # Jupyter
 .ipynb_checkpoints/
 
