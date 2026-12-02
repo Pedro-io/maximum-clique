@@ -5,6 +5,7 @@ Estudo de um problema NP-Completo, com implementação de algoritmos exatos, heu
 
 - **Autores:** Pedro Henrique Rodrigues da Silva, Diogo Meireles Ribeiro, Pablo Marcelino Las Cazas
 - **Professor:** Prof. Walisson Ferreira de Carvalho
+- **Artigo:** [Acessar no Overleaf](https://www.overleaf.com/project/6b0f6ebcee503c77d82cf081/share#49be032ed2cc897da7bcaa2672c338f0b412f802a64dcaeb)
 
 ## Definição e Contextualização
 
