@@ -1,13 +1,32 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "maxclique"
 version = "1.0.0"
-description = "Algoritmos exatos e heuristicos para o Problema da Clique Maxima"
+description = "Algoritmos exatos, heuristicas e algoritmo de aproximacao para o Problema da Clique Maxima"
+readme = "README.md"
 requires-python = ">=3.10"
+authors = [
+    { name = "Pedro Henrique Rodrigues da Silva" },
+    { name = "Diogo Meireles Ribeiro" },
+    { name = "Pablo Marcelino Las Cazas" },
+]
 dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+    "ipykernel>=6.0",
+    "nbconvert>=7.10",
+    "nbformat>=5.9",
+    "nbclient>=0.8",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

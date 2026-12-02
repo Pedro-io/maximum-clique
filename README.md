@@ -1,26 +1,34 @@
 # Problema da Clique Máxima
 
-Trabalho prático de **Projeto e Análise de Algoritmos** (PUC Minas): estudo de um problema NP-Completo,
-com implementação de algoritmos exatos, heurísticas e algoritmo de aproximação, e comparação experimental.
+Trabalho prático de **Projeto e Análise de Algoritmos** — **Engenharia de Computação** (PUC Minas).
+Estudo de um problema NP-Completo, com implementação de algoritmos exatos, heurísticas e algoritmo de aproximação, e comparação experimental.
 
-## Definição
+- **Autores:** Pedro Henrique Rodrigues da Silva, Diogo Meireles Ribeiro, Pablo Marcelino Las Cazas
+- **Professor:** Prof. Walisson Ferreira de Carvalho
+
+## Definição e Contextualização
 
 Dado um grafo simples não direcionado $G = (V, E)$, uma **clique** é um subconjunto $C \subseteq V$ tal que
-todo par de vértices distintos de $C$ é adjacente. O problema de otimização pede uma clique de cardinalidade
-máxima, cujo tamanho é denotado $\omega(G)$. A versão de decisão (existe clique com pelo menos $k$ vértices?)
-é um dos 21 problemas NP-Completos de Karp (1972).
+todo par de vértices distintos de $C$ é adjacente ($\{u, v\} \in E$). A **versão de decisão** (`CLIQUE`: dado $\langle G, k \rangle$,
+existe clique em $G$ com $|C| \ge k$?) é um dos 21 problemas **NP-Completos** clássicos de Karp (1972), redutível a partir de `3-SAT`.
+O **problema de otimização** correspondente (*Maximum Clique Problem* — determinar uma clique de cardinalidade máxima $\omega(G)$)
+é **NP-Difícil** e inaproximável dentro de um fator $n^{1-\varepsilon}$, para todo $\varepsilon > 0$, a menos que $\text{P} = \text{NP}$ (Håstad, 1999; Zuckerman, 2007).
+Pelo grafo complementar $\overline{G}$, vale a dualidade clássica $\omega(G) = \alpha(\overline{G}) = |V| - \tau(\overline{G})$ com Conjunto Independente Máximo e Cobertura Mínima por Vértices.
+
+Na prática, a Clique Máxima modela problemas de **bioinformática e quimioinformática** (alinhamento tridimensional de estruturas proteicas e *docking* molecular),
+**análise de redes sociais e financeiras** (detecção de comunidades densas e conluio), **teoria de códigos corretores de erros** (construção de códigos binários de distância mínima — origem das famílias `hamming` e `johnson` do benchmark DIMACS) e **visão computacional** (correspondência geométrica robusta).
 
 ## Algoritmos implementados
 
-| Tipo | Função | Algoritmo | Referência principal |
-|---|---|---|---|
-| Exato | `brute_force` | Enumeração de todos os subconjuntos | Garey & Johnson (1979) |
-| Exato | `bron_kerbosch` | Enumeração de cliques maximais com pivô | Bron & Kerbosch (1973); Tomita, Tanaka & Takahashi (2006) |
-| Exato | `carraghan_pardalos` | Branch and bound com limitante \|C\| + \|P\| | Carraghan & Pardalos (1990) |
-| Exato | `mcq` | Branch and bound com limitante por coloração, bit-paralelo | Tomita & Seki (2003); San Segundo et al. (2011) |
-| Heurística | `greedy` | Construtiva gulosa por grau residual | Johnson (1974) |
-| Metaheurística | `grasp` | GRASP com busca local (1,2)-swap | Feo, Resende & Smith (1994); Andrade, Resende & Werneck (2012) |
-| Aproximação | `clique_removal` | Ramsey + remoção de conjuntos independentes, razão $O(n/\log^2 n)$ | Boppana & Halldórsson (1992) |
+| Tipo | Função | Algoritmo | Complexidade (palavra de $w$ bits) | Referência principal |
+|---|---|---|---|---|
+| Exato | `brute_force` | Enumeração decrescente de subconjuntos | $\Omega(n^2/w)$ melhor; $\mathcal{O}(2^n \cdot n^2/w)$ pior | Garey & Johnson (1979) |
+| Exato | `bron_kerbosch` | Enumeração de cliques maximais com pivô | $\mathcal{O}(3^{n/3})$ cliques maximais | Bron & Kerbosch (1973); Tomita, Tanaka & Takahashi (2006) |
+| Exato | `carraghan_pardalos` | Branch and bound com limitante \|C\| + \|P\| | Exponencial | Carraghan & Pardalos (1990) |
+| Exato | `mcq` | Branch and bound com limitante por coloração, bit-paralelo | Exponencial | Tomita & Seki (2003); San Segundo et al. (2011) |
+| Heurística | `greedy` | Construtiva gulosa por grau residual | $\mathcal{O}(\omega \cdot n^2 / w)$ | Johnson (1974) |
+| Metaheurística | `grasp` | GRASP com busca local (1,2)-swap | $\mathcal{O}(I \cdot \omega \cdot n^2 / w)$ | Feo, Resende & Smith (1994); Andrade, Resende & Werneck (2012) |
+| Aproximação | `clique_removal` | Ramsey + remoção de conjuntos independentes | $\mathcal{O}(n^3 / w)$, razão $\mathcal{O}(n/\log^2 n)$ | Boppana & Halldórsson (1992) |
 
 Cada função possui docstring com descrição, complexidade e referência bibliográfica completa.
 Todas recebem um `Graph`, aceitam `time_limit` (segundos) e retornam um `CliqueResult` com a clique,
@@ -150,6 +158,7 @@ variar em outra máquina.
 - ANDRADE, D. V.; RESENDE, M. G. C.; WERNECK, R. F. Fast local search for the maximum independent set problem. *Journal of Heuristics*, 18(4):525-547, 2012.
 - BERMAN, P.; PELC, A. Distributed probabilistic fault diagnosis for multiprocessor systems. In: *20th International Symposium on Fault-Tolerant Computing (FTCS-20)*, IEEE, 1990, p. 340-346.
 - BROCKINGTON, M.; CULBERSON, J. C. Camouflaging independent sets in quasi-random graphs. In: JOHNSON, D. S.; TRICK, M. A. (Eds.). *Cliques, Coloring, and Satisfiability*. DIMACS Series, v. 26, AMS, 1996, p. 75-88.
+- BOLLOBÁS, B.; ERDŐS, P. Cliques in random graphs. *Mathematical Proceedings of the Cambridge Philosophical Society*, 80(3):419-427, 1976.
 - BOMZE, I. M.; BUDINICH, M.; PARDALOS, P. M.; PELILLO, M. The maximum clique problem. In: *Handbook of Combinatorial Optimization*, Springer, 1999.
 - BOPPANA, R.; HALLDÓRSSON, M. M. Approximating maximum independent sets by excluding subgraphs. *BIT*, 32(2):180-196, 1992.
 - BRON, C.; KERBOSCH, J. Algorithm 457: finding all cliques of an undirected graph. *Communications of the ACM*, 16(9):575-577, 1973.
@@ -163,6 +172,7 @@ variar em outra máquina.
 - JOHNSON, D. S.; TRICK, M. A. (Eds.). *Cliques, Coloring, and Satisfiability: Second DIMACS Implementation Challenge*. AMS, 1996.
 - KARP, R. M. Reducibility among combinatorial problems. In: *Complexity of Computer Computations*, Plenum, 1972, p. 85-103.
 - KUČERA, L. Expected complexity of graph partitioning problems. *Discrete Applied Mathematics*, 57(2-3):193-212, 1995.
+- MATULA, D. W. The largest clique size in a random graph. *Technical Report CS 7608*, Southern Methodist University, Dallas, 1976.
 - MOON, J. W.; MOSER, L. On cliques in graphs. *Israel Journal of Mathematics*, 3:23-28, 1965.
 - PARDALOS, P. M.; XUE, J. The maximum clique problem. *Journal of Global Optimization*, 4(3):301-328, 1994.
 - ROSSI, R. A.; AHMED, N. K. The Network Data Repository with Interactive Graph Analytics and Visualization. *AAAI*, 2015.

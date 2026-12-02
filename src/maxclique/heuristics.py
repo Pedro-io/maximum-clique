@@ -1,6 +1,7 @@
 """Heuristicas e algoritmo de aproximacao para o Problema da Clique Maxima.
 
-* :func:`greedy`: construtiva gulosa pelo grau residual, O(n^2) operacoes de bitset.
+* :func:`greedy`: construtiva gulosa pelo grau residual, O(omega * n) operacoes de
+  bitset (O(omega * n^2 / w) operacoes de palavra; O(n^3 / w) no pior caso).
 * :func:`grasp`: GRASP (construcao gulosa aleatorizada + busca local (1,2)-swap).
 * :func:`clique_removal`: algoritmo de aproximacao de Boppana e Halldorsson com
   razao garantida O(n / (log n)^2).
@@ -44,7 +45,8 @@ def greedy(g: Graph, time_limit: float | None = None) -> CliqueResult:
     E o analogo, no grafo complementar, da heuristica de grau minimo para
     Conjunto Independente analisada por Johnson.
 
-    Complexidade: O(n * omega) operacoes de bitset, ou seja O(n^2 * n / w).
+    Complexidade: O(omega * n) operacoes de bitset, equivalentes a O(omega * n^2 / w)
+    operacoes de palavra de maquina de w bits (no pior caso omega = n, O(n^3 / w)).
 
     Referencias:
         JOHNSON, D. S. Approximation algorithms for combinatorial problems.
@@ -158,8 +160,11 @@ def grasp(
         seed: semente do gerador pseudoaleatorio (reprodutibilidade).
         local_search: desativa a busca local quando False (estudo de ablacao).
 
-    Complexidade por iteracao: O(n^2 / w * omega) na construcao e
-    O(n * |C| / w) por passada da busca local.
+    Complexidade por iteracao: O(omega * n^2 / w) na construcao e O(n^2 / w) por
+    passada da busca local (calculo dos vertices ausentes em bitsets de n bits para
+    os n - |C| vertices externos e varredura dos ate n candidatos 1-tight no movimento
+    (1,2)-swap), totalizando O(omega * n^2 / w) no pior caso de ate omega melhorias
+    sucessivas na busca local.
 
     Referencias:
         FEO, T. A.; RESENDE, M. G. C.; SMITH, S. H. A greedy randomized adaptive
@@ -239,8 +244,8 @@ def clique_removal(g: Graph, time_limit: float | None = None) -> CliqueResult:
 
     Garantia: razao de aproximacao O(n / (log n)^2), a melhor conhecida para
     algoritmos deste tipo na epoca e proxima do limite de inaproximabilidade.
-    Deterministico e polinomial: O(n) rodadas, cada uma com O(n) chamadas de
-    custo O(n / w).
+    Deterministico e polinomial: O(n) rodadas, cada uma com O(n) chamadas recursivas
+    de custo O(n / w), totalizando O(n^3 / w) operacoes de palavra no pior caso.
 
     Referencia:
         BOPPANA, R.; HALLDORSSON, M. M. Approximating maximum independent sets
