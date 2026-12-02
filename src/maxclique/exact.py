@@ -7,7 +7,8 @@ limite e atingido, a melhor clique encontrada ate o momento e devolvida com
 
 Implementados:
 
-* :func:`brute_force`: enumeracao exaustiva de subconjuntos, O(2^n * n).
+* :func:`brute_force`: enumeracao exaustiva de subconjuntos, O(2^n * n) operacoes
+  de bitset (O(2^n * n^2 / w) operacoes de palavra) no pior caso.
 * :func:`bron_kerbosch`: enumeracao de cliques maximais com pivoteamento de
   Tomita, O(3^(n/3)) no pior caso.
 * :func:`carraghan_pardalos`: branch and bound com limitante |C| + |P|.
@@ -49,8 +50,11 @@ def brute_force(g: Graph, time_limit: float | None = None) -> CliqueResult:
     aplicacao direta da definicao do problema e serve como linha de base e
     oraculo de corretude para instancias pequenas.
 
-    Complexidade: O(2^n * k) no pior caso, com verificacao de clique em O(k)
-    operacoes de bitset.
+    Complexidade: melhor caso Omega(n^2 / w) (grafo completo K_n, em que o primeiro
+    subconjunto testado k = n ja forma clique e encerra a busca); pior caso O(2^n * n)
+    operacoes de bitset, equivalentes a O(2^n * n^2 / w) operacoes de palavra de
+    maquina de w bits (grafos vazios ou esparsos com omega constante, nos quais quase
+    todos os 2^n subconjuntos precisam ser inspecionados).
 
     Referencia:
         GAREY, M. R.; JOHNSON, D. S. Computers and Intractability: A Guide to the
@@ -149,8 +153,10 @@ def carraghan_pardalos(g: Graph, time_limit: float | None = None) -> CliqueResul
     |C| + |P| <= |melhor clique|, pois nenhuma extensao pode superar a
     incumbente.
 
-    Complexidade: exponencial no pior caso; a poda simples e eficaz em grafos
-    esparsos e degrada em grafos densos.
+    Complexidade: exponencial no pior caso; a poda simples |C| + |P| e eficaz em
+    grafos esparsos (onde a ordenacao por menor grau reduz o tamanho inicial de P),
+    mas degrada em grafos densos ou estruturados com cliques grandes (ex.: c-fat200-5),
+    nos quais demora a obter uma incumbente forte.
 
     Referencia:
         CARRAGHAN, R.; PARDALOS, P. M. An exact algorithm for the maximum clique
